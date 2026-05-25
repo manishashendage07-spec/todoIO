@@ -1,0 +1,23 @@
+
+<ul class="list-group" *ngIf="getTodo.length>0; else notodos">
+    <li class="list-group-item d-flex justify-content-between" *ngFor="let todo of getTodo" >
+        <strong>{{todo.todoItem}}</strong>
+        <div>
+            <button 
+            (click)="onEditTodo(todo)"
+            mat-mini-fab color="primary" class="mr-2">
+            <mat-icon>edit</mat-icon>
+            </button>
+            <button
+            (click)="onRemoveTodo(todo.todoId)"
+            mat-mini-fab color="warn">
+            <mat-icon>delete</mat-icon>
+            </button>
+        </div>
+    </li>
+</ul>
+<ng-template #notodos>
+    <p class="alert alert-info">
+        No Todos Added Yet !!!
+    </p>
+</ng-template>
